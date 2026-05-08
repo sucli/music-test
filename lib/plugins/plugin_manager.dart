@@ -8,6 +8,10 @@ import 'dart:async';
 
 import '../models/song.dart';
 import 'music_source_plugin.dart';
+import 'netease_plugin.dart';
+import 'kugou_plugin.dart';
+import 'kuwo_plugin.dart';
+import 'jamendo_plugin.dart';
 
 class PluginManager {
   /// 单例实例
@@ -16,6 +20,16 @@ class PluginManager {
   factory PluginManager() => _instance;
 
   PluginManager._internal();
+  /// 注册默认插件
+  ///
+  /// 注册所有内置的音乐源插件。
+  /// 应在应用启动时调用一次。
+  void registerDefaultPlugins() {
+    registerPlugin(NeteaseCloudMusicPlugin());
+    registerPlugin(KugouMusicPlugin());
+    registerPlugin(KuwoMusicPlugin());
+    registerPlugin(JamendoPlugin());
+  }
 
   /// 已注册的插件映射表（插件ID -> 插件实例）
   final Map<String, MusicSourcePlugin> _plugins = {};

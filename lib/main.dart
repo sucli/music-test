@@ -12,9 +12,11 @@ import 'providers/search_provider.dart';
 import 'providers/playlist_provider.dart';
 import 'providers/theme_provider.dart';
 import 'screens/home/home_page.dart';
+import 'plugins/plugin_manager.dart';
 
 void main() {
   WidgetsFlutterBinding.ensureInitialized();
+  PluginManager().registerDefaultPlugins();
   runApp(const MusicPlayerApp());
 }
 

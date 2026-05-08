@@ -15,6 +15,11 @@ import '../../providers/theme_provider.dart';
 import '../../providers/player_provider.dart';
 import '../../utils/constants.dart';
 import '../../widgets/equalizer_dialog.dart';
+import '../../plugins/plugin_manager.dart';
+import '../../plugins/netease_plugin.dart';
+import '../../plugins/kugou_plugin.dart';
+import '../../plugins/kuwo_plugin.dart';
+import '../../plugins/jamendo_plugin.dart';
 
 /// 设置页面
 ///
@@ -108,9 +113,56 @@ class SettingsPage extends StatelessWidget {
                 context,
                 name: '网易云音乐',
                 icon: Icons.cloud_outlined,
-                isEnabled: true,
+                isEnabled: PluginManager().isRegistered('netease'),
                 onChanged: (value) {
-                  // TODO: 启用/禁用音源插件
+                  if (value) {
+                    PluginManager().registerPlugin(
+                      PluginManager().getPlugin('netease') ??
+                          NeteaseCloudMusicPlugin(),
+                    );
+                  } else {
+                    PluginManager().unregisterPlugin('netease');
+                  }
+                },
+              ),
+
+              const Divider(height: 1),
+
+              // 酷狗音乐
+              _buildPluginTile(
+                context,
+                name: '酷狗音乐',
+                icon: Icons.music_note,
+                isEnabled: PluginManager().isRegistered('kugou'),
+                onChanged: (value) {
+                  if (value) {
+                    PluginManager().registerPlugin(
+                      PluginManager().getPlugin('kugou') ??
+                          KugouMusicPlugin(),
+                    );
+                  } else {
+                    PluginManager().unregisterPlugin('kugou');
+                  }
+                },
+              ),
+
+              const Divider(height: 1),
+
+              // 酷我音乐
+              _buildPluginTile(
+                context,
+                name: '酷我音乐',
+                icon: Icons.headphones,
+                isEnabled: PluginManager().isRegistered('kuwo'),
+                onChanged: (value) {
+                  if (value) {
+                    PluginManager().registerPlugin(
+                      PluginManager().getPlugin('kuwo') ??
+                          KuwoMusicPlugin(),
+                    );
+                  } else {
+                    PluginManager().unregisterPlugin('kuwo');
+                  }
                 },
               ),
 
@@ -121,9 +173,16 @@ class SettingsPage extends StatelessWidget {
                 context,
                 name: 'Jamendo',
                 icon: Icons.public,
-                isEnabled: true,
+                isEnabled: PluginManager().isRegistered('jamendo'),
                 onChanged: (value) {
-                  // TODO: 启用/禁用音源插件
+                  if (value) {
+                    PluginManager().registerPlugin(
+                      PluginManager().getPlugin('jamendo') ??
+                          JamendoPlugin(),
+                    );
+                  } else {
+                    PluginManager().unregisterPlugin('jamendo');
+                  }
                 },
               ),
             ],
